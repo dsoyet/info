@@ -1,0 +1,20 @@
+[project]
+name = "info"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pandas>=2.3,<3","numpy","pyarrow","plotly>=6","exchange-calendars","bokeh>=3.8","markdown"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest","poethepoet","ruff"]
+
+[tool.poe.tasks]
+fetch = "python analysis/fetch.py"
+prepare = "python analysis/prepare.py"
+instruments = "python analysis/instrument_profile.py"
+strategies = "python analysis/strategy_profile.py"
+all = ["prepare","instruments","strategies"]
+test = "pytest -q"
